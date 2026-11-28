@@ -14,6 +14,8 @@ Condições de Uso
 * *Proibições:* É estritamente proibida a cópia, reprodução total ou parcial, modificação, distribuição, publicação ou reutilização deste código, da interface ou da ideia central do projeto em outros repositórios, sites ou aplicações sem autorização prévia e por escrito da autora.
 * *Uso Comercial:* Nenhum direito de uso comercial, licenciamento ou exploração econômica é concedido a terceiros.
 
+
 Autoria
+
 Desenvolvido por *Lívia Teixeira Campinas Maximo*  
 Contato: liviatcmaximo@gmail.com
