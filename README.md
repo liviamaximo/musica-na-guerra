@@ -15,6 +15,5 @@ Condições de Uso
 * *Uso Comercial:* Nenhum direito de uso comercial, licenciamento ou exploração econômica é concedido a terceiros.
 
 Autoria
-
 Desenvolvido por *Lívia Teixeira Campinas Maximo*  
 Contato: liviatcmaximo@gmail.com
