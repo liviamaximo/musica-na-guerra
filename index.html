@@ -1,0 +1,3931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Economia Invisível da Música na Guerra</title>
+  <meta name="description" content="Estudo interativo de jornalismo de dados sobre economia criativa e direitos autorais: como conflitos armados expõem os limites do streaming e revelam o papel da gestão coletiva na sobrevivência financeira e cultural de compositores e artistas." />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS · ESTÉTICA EDITORIAL DE JORNALISMO DE DADOS (CSS PURO)
+       ========================================================================= */
+    :root {
+      --bg-page: #F9F8F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2EFEA;
+      --border-hairline: #E5E2DC;
+      --border-strong: #CCC7BD;
+
+      --ink: #1A1D21;
+      --ink-soft: #2C3138;
+      --muted: #525A65;
+
+      --navy: #1E3A5F;
+      --navy-hover: #162C49;
+      --navy-soft: #EDF2F8;
+      --navy-border: rgba(30, 58, 95, 0.25);
+
+      --crimson: #9B2226;
+      --crimson-soft: #FDF2F2;
+      --crimson-border: rgba(155, 34, 38, 0.28);
+
+      --amber: #A15C07;
+      --amber-soft: #FEF9EC;
+      --amber-border: rgba(161, 92, 7, 0.28);
+
+      --ok: #1E5A3E;
+      --ok-soft: #EFF7F2;
+      --ok-border: rgba(30, 90, 62, 0.26);
+
+      --font-serif: Georgia, "Times New Roman", Cambria, Times, serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(26, 29, 33, 0.05);
+      --shadow-md: 0 10px 26px rgba(26, 29, 33, 0.08);
+      --shadow-lg: 0 24px 54px rgba(26, 29, 33, 0.22);
+
+      --container-max: 1120px;
+      --header-height: 64px;
+    }
+
+    /* =========================================================================
+       2. RESET E TIPOGRAFIA BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       3. CABEÇALHO STICKY E BARRA DE PROGRESSO DE LEITURA
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 248, 246, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-hairline);
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--crimson) 100%);
+      transition: width 0.08s linear;
+    }
+
+    .header-inner {
+      min-height: calc(var(--header-height) - 3px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .nav-link.is-active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--navy);
+      border-radius: var(--radius-sm);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+      text-decoration: none;
+    }
+
+    .btn-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 10px 0 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mobile-nav-link:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       4. HERO EDITORIAL E KPIS
+       ========================================================================= */
+    .hero-section {
+      padding: 56px 0 54px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-page);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--navy-border);
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      max-width: 820px;
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      max-width: 760px;
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
+      color: var(--muted);
+      line-height: 1.72;
+      margin-bottom: 28px;
+    }
+
+    .source-strip {
+      margin-bottom: 34px;
+    }
+
+    .source-strip-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .source-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-chip {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .source-chip:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value.tone-navy { color: var(--navy); }
+    .kpi-value.tone-crimson { color: var(--crimson); }
+    .kpi-value.tone-amber { color: var(--amber); }
+    .kpi-value.tone-ok { color: var(--ok); }
+
+    .kpi-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card-source-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .source-link {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .source-modal-trigger {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    .source-modal-trigger:hover {
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       5. ESTRUTURA DOS 6 ATOS
+       ========================================================================= */
+    .act-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      scroll-margin-top: var(--header-height);
+    }
+
+    .act-section.is-tinted {
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .act-header {
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+
+    .act-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .act-kicker.is-crimson { color: var(--crimson); }
+    .act-kicker.is-amber { color: var(--amber); }
+
+    .act-title {
+      font-size: clamp(1.65rem, 3vw, 2.28rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .act-lead {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .grid-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* =========================================================================
+       6. RowAwareGrid · EXPANSÃO INLINE ABAIXO DA LINHA DO CARD CLICADO
+       ========================================================================= */
+    .row-grid {
+      display: grid;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .row-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .row-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .row-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .row-card:hover {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-md);
+    }
+
+    .row-card.is-open.tone-navy {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+      box-shadow: 0 0 0 1px var(--navy);
+    }
+
+    .row-card.is-open.tone-crimson {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      box-shadow: 0 0 0 1px var(--crimson);
+    }
+
+    .row-card.is-open.tone-amber {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: 0 0 0 1px var(--amber);
+    }
+
+    .row-card.is-open.tone-ok {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      box-shadow: 0 0 0 1px var(--ok);
+    }
+
+    .row-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid transparent;
+    }
+
+    .tag-pill.tone-navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: var(--navy-border);
+    }
+
+    .tag-pill.tone-crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+
+    .tag-pill.tone-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .tag-pill.tone-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .card-short-source {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 56%;
+    }
+
+    .row-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .row-card-summary {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .row-card-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .row-card-cue {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .row-card.tone-crimson .row-card-cue { color: var(--crimson); }
+    .row-card.tone-amber .row-card-cue { color: var(--amber); }
+    .row-card.tone-ok .row-card-cue { color: var(--ok); }
+
+    .card-direct-source {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    .card-direct-source:hover {
+      color: var(--navy);
+    }
+
+    @keyframes inlineReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .row-detail-panel {
+      grid-column: 1 / -1;
+      position: relative;
+      background: var(--bg-surface);
+      border: 2px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-top: 2px;
+    }
+
+    .row-detail-panel.is-animated {
+      animation: inlineReveal 0.18s ease-out;
+    }
+
+    .row-detail-panel.tone-crimson { border-color: var(--crimson); }
+    .row-detail-panel.tone-amber { border-color: var(--amber); }
+    .row-detail-panel.tone-ok { border-color: var(--ok); }
+
+    .row-detail-pointer {
+      position: absolute;
+      top: -9px;
+      left: 48px;
+      width: 14px;
+      height: 14px;
+      background: var(--bg-surface);
+      border-top: 2px solid var(--navy);
+      border-left: 2px solid var(--navy);
+      transform: translateX(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    .row-detail-panel.tone-crimson .row-detail-pointer {
+      border-top-color: var(--crimson);
+      border-left-color: var(--crimson);
+    }
+
+    .row-detail-panel.tone-amber .row-detail-pointer {
+      border-top-color: var(--amber);
+      border-left-color: var(--amber);
+    }
+
+    .row-detail-panel.tone-ok .row-detail-pointer {
+      border-top-color: var(--ok);
+      border-left-color: var(--ok);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .panel-title {
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .panel-close-btn {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .panel-close-btn:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .panel-body {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-prose p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.72;
+      margin-bottom: 12px;
+    }
+
+    .panel-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-aside {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-stat-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .panel-stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .panel-stat-value.tone-crimson { color: var(--crimson); }
+    .panel-stat-value.tone-amber { color: var(--amber); }
+    .panel-stat-value.tone-ok { color: var(--ok); }
+
+    .panel-stat-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+
+    .panel-sources {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .panel-sources-heading {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .panel-sources-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    /* =========================================================================
+       7. GRÁFICOS SVG, COMPARADORES E SIMULADORES INTERATIVOS
+       ========================================================================= */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-card.border-ok { border-color: var(--ok-border); }
+    .surface-card.border-crimson { border-color: var(--crimson-border); }
+
+    .chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chart-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .chart-title {
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+
+    .metric-badge {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .metric-badge.tone-navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: var(--navy-border);
+    }
+
+    .metric-badge.tone-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .metric-badge.tone-crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+
+    .metric-badge.tone-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .chart-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-bar-group {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .svg-bar-group:hover {
+      opacity: 0.85;
+    }
+
+    .chart-readout {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-page);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .chart-readout.is-highlighted {
+      color: var(--ink);
+      border-color: var(--navy-border);
+    }
+
+    .callout-note {
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ok-border);
+      background: var(--ok-soft);
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.56;
+      margin-bottom: 6px;
+    }
+
+    /* Barra segmentada do card de lançamentos ucranianos */
+    .split-bar-block {
+      margin: 18px 0 18px;
+    }
+
+    .split-bar-track {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      height: 44px;
+      margin-bottom: 12px;
+    }
+
+    .split-bar-left {
+      width: 79.7%;
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .split-bar-right {
+      width: 20.3%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .split-bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.is-crimson { background: var(--crimson); }
+    .legend-dot.is-navy { background: var(--navy); }
+
+    /* Blocos interativos de largura cheia */
+    .interactive-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+
+    .interactive-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .interactive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .interactive-head-text {
+      max-width: 680px;
+    }
+
+    .interactive-head-text h3 {
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .interactive-head-text p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    /* Botões segmentados (Toggles) */
+    .segmented-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      gap: 4px;
+    }
+
+    .segmented-btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .segmented-btn:hover {
+      color: var(--ink);
+    }
+
+    .segmented-btn.is-active-ok {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .segmented-btn.is-active-crimson {
+      background: var(--crimson);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Matriz Paz vs Conflito */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .scenario-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .scenario-card.is-peace {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+
+    .scenario-card.is-war {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+    }
+
+    .scenario-card.is-resilient {
+      background: var(--navy-soft);
+      border-color: var(--navy-border);
+    }
+
+    .status-chip {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .status-chip.is-ok { background: var(--ok); }
+    .status-chip.is-crimson { background: var(--crimson); }
+    .status-chip.is-amber { background: var(--amber); }
+    .status-chip.is-navy { background: var(--navy); }
+
+    .scenario-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .scenario-card p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.56;
+    }
+
+    /* Simulador Spotify */
+    .sim-control-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .sim-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .sim-counter {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .sim-counter-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .sim-counter-unit {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, auto));
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .preset-btn.is-active {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .threshold-meter {
+      position: relative;
+      padding-top: 28px;
+      margin-bottom: 14px;
+    }
+
+    .meter-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--border-hairline);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--crimson);
+      transition: width 0.12s ease, background-color 0.15s ease;
+    }
+
+    .meter-fill.is-eligible {
+      background: var(--navy);
+    }
+
+    .threshold-marker {
+      position: absolute;
+      left: 20%;
+      top: -5px;
+      bottom: -5px;
+      width: 2px;
+      background: var(--ink);
+      z-index: 2;
+    }
+
+    .threshold-flag {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    input[type="range"].stream-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-hairline);
+      outline: none;
+      cursor: pointer;
+      margin: 6px 0;
+    }
+
+    input[type="range"].stream-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--crimson);
+      box-shadow: 0 2px 6px rgba(26, 29, 33, 0.22);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="range"].stream-slider.is-eligible::-webkit-slider-thumb {
+      border-color: var(--navy);
+    }
+
+    input[type="range"].stream-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--crimson);
+      box-shadow: 0 2px 6px rgba(26, 29, 33, 0.22);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="range"].stream-slider.is-eligible::-moz-range-thumb {
+      border-color: var(--navy);
+    }
+
+    .slider-scale {
+      position: relative;
+      height: 20px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .slider-scale span {
+      position: absolute;
+      top: 0;
+    }
+
+    .slider-scale .mark-0 { left: 0; }
+    .slider-scale .mark-1000 { left: 20%; transform: translateX(-50%); color: var(--crimson); font-weight: 700; }
+    .slider-scale .mark-2500 { left: 50%; transform: translateX(-50%); }
+    .slider-scale .mark-5000 { right: 0; }
+
+    .rights-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .rights-box {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 2px solid var(--border-hairline);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rights-box.is-blocked {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+    }
+
+    .rights-box.is-eligible {
+      background: var(--navy-soft);
+      border-color: var(--navy-border);
+    }
+
+    .rights-box.is-composition {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+
+    .rights-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rights-box-head h4 {
+      font-size: 1.05rem;
+    }
+
+    .rights-box p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
+
+    /* Pipeline de 4 etapas (Ato IV) */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .pipeline-step {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 2px solid var(--ok-border);
+      background: var(--ok-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .pipeline-step.is-bottleneck {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 1px rgba(155, 34, 38, 0.2);
+    }
+
+    .pipeline-step.is-blocked {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .pipeline-step h4 {
+      font-size: 1.02rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .pipeline-step p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.56;
+    }
+
+    .pipeline-arrow {
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      z-index: 2;
+    }
+
+    .glossary-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .glossary-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .glossary-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .glossary-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .glossary-item p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+
+    /* =========================================================================
+       8. ATO VI · REFLEXÃO EDITORIAL E 5 TESES ESTRATÉGICAS
+       ========================================================================= */
+    .editorial-manifesto {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 36px;
+      max-width: 920px;
+    }
+
+    .editorial-manifesto p {
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .editorial-manifesto p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lessons-subtitle {
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      margin-bottom: 20px;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .lesson-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lesson-card.is-full {
+      grid-column: 1 / -1;
+      border-color: var(--navy-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFC 100%);
+    }
+
+    .lesson-num {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .lesson-card h4 {
+      font-size: 1.22rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .lesson-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .dossier-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .dossier-banner-text {
+      max-width: 650px;
+    }
+
+    .dossier-banner-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+    }
+
+    .dossier-banner h3 {
+      color: #FFFFFF;
+      font-size: 1.48rem;
+      margin-bottom: 8px;
+    }
+
+    .dossier-banner p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.6;
+    }
+
+    .btn-white {
+      padding: 12px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-white:hover {
+      background: var(--bg-page);
+    }
+
+    /* =========================================================================
+       9. RODAPÉ EDITORIAL
+       ========================================================================= */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-hairline);
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-project {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .footer-author {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       10. MODAL PESQUISÁVEL · FONTES & METODOLOGIA (12)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(26, 29, 33, 0.62);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      background: var(--bg-surface);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.52rem;
+      margin-top: 4px;
+    }
+
+    .modal-close-x {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close-x:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .modal-controls {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-page);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.14);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--navy);
+      color: var(--ink);
+    }
+
+    .filter-tab.is-active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .source-entry {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .source-entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .source-entry-org {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .source-entry h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .source-entry p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.56;
+      margin-bottom: 8px;
+    }
+
+    .source-entry-url {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--navy);
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    .methodology-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .methodology-box h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .methodology-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+
+    .methodology-box li {
+      margin-bottom: 8px;
+    }
+
+    .methodology-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-foot {
+      background: var(--bg-surface);
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       11. RESPONSIVIDADE (TABLET E MOBILE)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pipeline-arrow {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .row-grid.cols-3,
+      .row-grid.cols-2,
+      .two-col-grid,
+      .scenario-grid,
+      .rights-compare-grid,
+      .glossary-grid,
+      .panel-body,
+      .lessons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preset-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .editorial-manifesto {
+        padding: 22px 20px;
+      }
+
+      .interactive-box {
+        padding: 20px;
+      }
+
+      .dossier-banner {
+        padding: 22px 20px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-section {
+        padding: 36px 0 42px;
+      }
+
+      .act-section {
+        padding: 48px 0;
+      }
+
+      .kpi-grid,
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preset-btn {
+        text-align: center;
+        padding: 9px 6px;
+        font-size: 10.5px;
+      }
+
+      .segmented-toggle {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .segmented-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .modal-head,
+      .modal-controls,
+      .modal-body,
+      .modal-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== CABEÇALHO STICKY E PROGRESSO DE LEITURA ==================== -->
+  <header class="site-header">
+    <div class="progress-track" aria-hidden="true">
+      <div id="reading-progress" class="progress-bar"></div>
+    </div>
+
+    <div class="container">
+      <div class="header-inner">
+        <a href="#topo" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-label">ECONOMIA DA MÚSICA NA GUERRA</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegação por atos">
+          <a href="#ato-1" class="nav-link" data-nav-target="ato-1">Ato I</a>
+          <a href="#ato-2" class="nav-link" data-nav-target="ato-2">Ato II</a>
+          <a href="#ato-3" class="nav-link" data-nav-target="ato-3">Ato III</a>
+          <a href="#ato-4" class="nav-link" data-nav-target="ato-4">Ato IV</a>
+          <a href="#ato-5" class="nav-link" data-nav-target="ato-5">Ato V</a>
+          <a href="#ato-6" class="nav-link" data-nav-target="ato-6">Ato VI</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn-primary" onclick="openSourcesModal()">
+            <span>Fontes</span>
+            <span class="btn-count">12</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Abrir navegação das seções"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navegação mobile">
+        <div class="mobile-drawer-grid">
+          <a href="#ato-1" class="mobile-nav-link">Ato I · Infraestrutura</a>
+          <a href="#ato-2" class="mobile-nav-link">Ato II · Tempos de Paz</a>
+          <a href="#ato-3" class="mobile-nav-link">Ato III · Choque da Guerra</a>
+          <a href="#ato-4" class="mobile-nav-link">Ato IV · Reciprocidade</a>
+          <a href="#ato-5" class="mobile-nav-link">Ato V · Mapa Global</a>
+          <a href="#ato-6" class="mobile-nav-link">Ato VI · Conclusões</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="topo" class="hero-section">
+    <div class="container">
+      <p class="eyebrow">ESTUDO DE MERCADO · ECONOMIA CRIATIVA &amp; DIREITOS AUTORAIS</p>
+
+      <h1 class="hero-title">A Economia Invisível da Música na Guerra</h1>
+
+      <p class="hero-subtitle">
+        Conflitos armados expõem os limites do modelo de streaming, desenhado para escala comercial, e mostram como a gestão coletiva de direitos autorais atua como rede concreta de sobrevivência financeira e cultural quando o mercado local entra em colapso.
+      </p>
+
+      <!-- Barra clicável de fontes verificadas -->
+      <div class="source-strip">
+        <p class="source-strip-label">BASE DOCUMENTAL VERIFICADA (CLIQUE PARA ABRIR NO DOSSIÊ):</p>
+        <div class="source-chips">
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'IFPI')">IFPI 2026</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'CISAC')">CISAC 2026</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'Spotify')">Spotify</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'WIPO')">WIPO / OMPI</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'Freemuse')">Freemuse</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'UNESCO')">UNESCO</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'Music Export Ukraine')">Music Export Ukraine</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'Ukrainian Institute')">Ukrainian Institute</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'Musicians Without Borders')">Musicians Without Borders</button>
+          <button type="button" class="source-chip" onclick="openSourcesModal('Todas', 'ECAD')">ECAD</button>
+        </div>
+      </div>
+
+      <!-- 4 Cards de KPIs principais -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div>
+            <p class="kpi-label">Música Gravada Global</p>
+            <p class="kpi-value tone-navy">US$ 31,7 bi</p>
+            <p class="kpi-desc">
+              Receita global da música gravada em 2025, puxada pelo streaming.
+            </p>
+          </div>
+          <div class="card-source-footer">
+            <a href="https://www.ifpi.org/" target="_blank" rel="noopener noreferrer" class="source-link">
+              IFPI 2026 ↗
+            </a>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'IFPI')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <p class="kpi-label">Direitos Autorais (Música)</p>
+            <p class="kpi-value tone-ok">€ 14,06 bi</p>
+            <p class="kpi-desc">
+              Arrecadação global de direitos autorais musicais por sociedades de gestão coletiva.
+            </p>
+          </div>
+          <div class="card-source-footer">
+            <a href="https://www.cisac.org/" target="_blank" rel="noopener noreferrer" class="source-link">
+              CISAC 2026 ↗
+            </a>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Global Collections')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <p class="kpi-label">Consumo em Ucraniano</p>
+            <p class="kpi-value tone-amber">33% → 57%</p>
+            <p class="kpi-desc">
+              Avanço das músicas em idioma ucraniano na preferência do público local após a invasão.
+            </p>
+          </div>
+          <div class="card-source-footer">
+            <a href="https://ui.org.ua/en/" target="_blank" rel="noopener noreferrer" class="source-link">
+              Ukrainian Institute ↗
+            </a>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Ukrainian Institute')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <p class="kpi-label">Abaixo de 1.000 Plays</p>
+            <p class="kpi-value tone-crimson">79,7%</p>
+            <p class="kpi-desc">
+              Lançamentos ucranianos no Spotify abaixo de 1.000 plays anuais, sem atingir o mínimo para repasse da gravação.
+            </p>
+          </div>
+          <div class="card-source-footer">
+            <a href="https://www.musicexportukraine.com/" target="_blank" rel="noopener noreferrer" class="source-link">
+              MEU / Spotify ↗
+            </a>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Music Export Ukraine')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL (6 ATOS) ==================== -->
+  <main>
+
+    <!-- ===================================================================
+         ATO I · A MÚSICA COMO INFRAESTRUTURA EM CONFLITOS
+         =================================================================== -->
+    <section id="ato-1" class="act-section">
+      <div class="container">
+        <div class="act-header">
+          <p class="act-kicker">Ato I · Diagnóstico de Campo</p>
+          <h2 class="act-title">A Música como Infraestrutura em Conflitos</h2>
+          <p class="act-lead">
+            Fora dos filmes, a música em conflitos armados não funciona apenas como trilha de fundo. Relatórios de organizações internacionais mostram que ela atua em três frentes concretas: protege a identidade cultural, sustenta a coesão comunitária e, justamente por ter esse peso prático, se torna alvo direto de repressão política.
+          </p>
+        </div>
+
+        <p class="grid-hint">Clique em qualquer cartão para abrir o detalhamento e as fontes logo abaixo da linha:</p>
+
+        <!-- Grade RowAwareGrid (3 colunas desktop / 1 coluna mobile) -->
+        <div id="grid-ato-1" class="row-grid cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ATO II · COMO O DINHEIRO CIRCULA EM TEMPOS DE PAZ
+         =================================================================== -->
+    <section id="ato-2" class="act-section is-tinted">
+      <div class="container">
+        <div class="act-header">
+          <p class="act-kicker">Ato II · Arquitetura de Receitas</p>
+          <h2 class="act-title">Como o Dinheiro Circula em Tempos de Paz</h2>
+          <p class="act-lead">
+            Para entender o que quebra na guerra, é preciso olhar os três pilares que sustentam a renda de um artista em tempos normais. Cada pilar remunera profissionais diferentes da cadeia musical, do intérprete no palco ao compositor que trabalha nos bastidores.
+          </p>
+        </div>
+
+        <p class="grid-hint">Clique em cada pilar para entender os termos do mercado (fonograma, execução pública e gestão coletiva) e ver as fontes:</p>
+
+        <!-- Grade RowAwareGrid (3 colunas desktop / 1 coluna mobile) -->
+        <div id="grid-ato-2" class="row-grid cols-3"></div>
+
+        <!-- Dois gráficos SVG lado a lado -->
+        <div class="two-col-grid">
+          <!-- Gráfico 1: IFPI Global Music Report 2026 -->
+          <article class="surface-card">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-eyebrow">Receita de Gravações (Fonogramas)</p>
+                  <h3 class="chart-title">Receita Global da Música Gravada: US$ 31,7 bi</h3>
+                </div>
+                <span class="metric-badge tone-navy">US$ 31,7 bi</span>
+              </div>
+
+              <p class="chart-desc">
+                Participação estimada de cada formato no faturamento global de gravações musicais em 2025. O streaming concentra a maior fatia do mercado gravado.
+              </p>
+
+              <div class="svg-wrap">
+                <svg viewBox="0 0 460 198" role="img" aria-label="Gráfico de barras da receita global da música gravada de 31,7 bilhões de dólares segundo IFPI 2026: Streaming 69 por cento, Físico 16 por cento, Direitos de Execução de Fonograma 9 por cento, Sincronização e Downloads 6 por cento">
+                  <g class="svg-bar-group" data-chart="ifpi" data-info="Streaming (~69%): assinaturas mensais e planos com anúncios em plataformas digitais lideram o faturamento de gravações.">
+                    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Streaming (assinaturas e anúncios)</text>
+                    <text x="460" y="16" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E3A5F">~69%</text>
+                    <rect x="0" y="24" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="24" width="317.4" height="17" rx="4" fill="#1E3A5F" />
+                  </g>
+
+                  <g class="svg-bar-group" data-chart="ifpi" data-info="Formato Físico (~16%): vendas de vinil e CD, dependentes de fábricas, logística e lojas físicas abertas.">
+                    <text x="0" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Formato Físico (vinil e CD)</text>
+                    <text x="460" y="68" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#525A65">~16%</text>
+                    <rect x="0" y="76" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="76" width="73.6" height="17" rx="4" fill="#64748B" />
+                  </g>
+
+                  <g class="svg-bar-group" data-chart="ifpi" data-info="Direitos de Execução de Fonograma (~9%): pagamentos pelo uso público de gravações em rádios, TVs e estabelecimentos.">
+                    <text x="0" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Direitos de Execução de Fonograma</text>
+                    <text x="460" y="120" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#525A65">~9%</text>
+                    <rect x="0" y="128" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="128" width="41.4" height="17" rx="4" fill="#78716C" />
+                  </g>
+
+                  <g class="svg-bar-group" data-chart="ifpi" data-info="Sincronização e Downloads (~6%): licenciamento de gravações para cinema, séries, games, publicidade e downloads digitais.">
+                    <text x="0" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Sincronização e Downloads</text>
+                    <text x="460" y="172" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#525A65">~6%</text>
+                    <rect x="0" y="180" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="180" width="27.6" height="17" rx="4" fill="#A1A1AA" />
+                  </g>
+                </svg>
+              </div>
+
+              <div id="ifpi-readout" class="chart-readout">
+                Passe o mouse ou toque em uma barra para ler a explicação de cada canal.
+              </div>
+            </div>
+
+            <div class="card-source-footer">
+              <a href="https://www.ifpi.org/" target="_blank" rel="noopener noreferrer" class="source-link">
+                Fonte: IFPI Global Music Report 2026 ↗
+              </a>
+              <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'IFPI')">
+                Fontes &amp; Metodologia
+              </button>
+            </div>
+          </article>
+
+          <!-- Gráfico 2: CISAC Global Collections Report 2026 -->
+          <article class="surface-card">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-eyebrow">Gestão Coletiva (Compositores e Editores)</p>
+                  <h3 class="chart-title">Arrecadação Global de Direitos Autorais Musicais: € 14,06 bi</h3>
+                </div>
+                <span class="metric-badge tone-ok">€ 14,06 bi</span>
+              </div>
+
+              <p class="chart-desc">
+                Origem dos valores musicais arrecadados no mundo pelas sociedades autorais da rede CISAC em favor de compositores, letristas e editoras.
+              </p>
+
+              <div class="svg-wrap">
+                <svg viewBox="0 0 460 198" role="img" aria-label="Gráfico de barras da arrecadação global de direitos autorais musicais de 14,06 bilhões de euros segundo CISAC 2026: Digital 45,6 por cento, Shows e Música Ambiente 25,7 por cento, TV e Rádio 23,6 por cento e Outros 5,1 por cento">
+                  <g class="svg-bar-group" data-chart="cisac" data-info="Digital (€ 6,41 bi | 45,6%): direitos autorais de composição arrecadados em plataformas de streaming e vídeo online.">
+                    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Digital (streaming e vídeo online)</text>
+                    <text x="460" y="16" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E5A3E">45,6% (€ 6,41 bi)</text>
+                    <rect x="0" y="24" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="24" width="209.8" height="17" rx="4" fill="#1E5A3E" />
+                  </g>
+
+                  <g class="svg-bar-group" data-chart="cisac" data-info="Shows e Música Ambiente (€ 3,62 bi | 25,7%): concertos, festivais, bares, restaurantes, hotéis e lojas.">
+                    <text x="0" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Shows e Música Ambiente</text>
+                    <text x="460" y="68" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E3A5F">25,7% (€ 3,62 bi)</text>
+                    <rect x="0" y="76" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="76" width="118.2" height="17" rx="4" fill="#1E3A5F" />
+                  </g>
+
+                  <g class="svg-bar-group" data-chart="cisac" data-info="TV e Rádio (€ 3,32 bi | 23,6%): radiodifusão aberta e fechada, base fundamental para repasses internacionais.">
+                    <text x="0" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">TV e Rádio</text>
+                    <text x="460" y="120" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#525A65">23,6% (€ 3,32 bi)</text>
+                    <rect x="0" y="128" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="128" width="108.6" height="17" rx="4" fill="#64748B" />
+                  </g>
+
+                  <g class="svg-bar-group" data-chart="cisac" data-info="Outros (€ 0,71 bi | 5,1%): reprodução mecânica em mídia física, cópia privada e licenciamentos complementares.">
+                    <text x="0" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1A1D21">Outros (mídia física e cópia privada)</text>
+                    <text x="460" y="172" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#525A65">5,1% (€ 0,71 bi)</text>
+                    <rect x="0" y="180" width="460" height="17" rx="4" fill="#ECE9E2" />
+                    <rect x="0" y="180" width="23.5" height="17" rx="4" fill="#A1A1AA" />
+                  </g>
+                </svg>
+              </div>
+
+              <div id="cisac-readout" class="chart-readout">
+                Passe o mouse ou toque em uma barra para ler a explicação de cada fonte.
+              </div>
+            </div>
+
+            <div class="card-source-footer">
+              <a href="https://www.cisac.org/" target="_blank" rel="noopener noreferrer" class="source-link">
+                Fonte: CISAC Global Collections Report 2026 ↗
+              </a>
+              <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Global Collections')">
+                Fontes &amp; Metodologia
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ATO III · O CHOQUE DA GUERRA: DEMANDA EM ALTA, RECEITA EM QUEDA
+         =================================================================== -->
+    <section id="ato-3" class="act-section">
+      <div class="container">
+        <div class="act-header">
+          <p class="act-kicker is-crimson">Ato III · Ruptura de Mercado</p>
+          <h2 class="act-title">O Choque da Guerra: Demanda em Alta, Receita em Queda</h2>
+          <p class="act-lead">
+            Quando um país entra em conflito armado, acontece uma inversão brusca. O público passa a valorizar ainda mais a música local como sinal de identidade e pertencimento, mas a capacidade de transformar esse interesse em renda desaba quase imediatamente.
+          </p>
+        </div>
+
+        <!-- 1. Comparador Interativo: Cenário de Paz vs. Cenário de Conflito Armado -->
+        <div class="interactive-box">
+          <div class="interactive-head">
+            <div class="interactive-head-text">
+              <h3>O que quebra e o que permanece de pé</h3>
+              <p>Alterne entre os dois cenários para comparar o efeito direto da guerra nos canais de renda musical.</p>
+            </div>
+
+            <div class="segmented-toggle" role="group" aria-label="Alternar entre Cenário de Paz e Cenário de Conflito Armado">
+              <button type="button" id="btn-scenario-peace" class="segmented-btn" onclick="setScenario('peace')">
+                Cenário de Paz
+              </button>
+              <button type="button" id="btn-scenario-war" class="segmented-btn" onclick="setScenario('war')">
+                Cenário de Conflito Armado
+              </button>
+            </div>
+          </div>
+
+          <div id="scenario-grid" class="scenario-grid"></div>
+
+          <div class="card-source-footer">
+            <div>
+              Fontes:
+              <a href="https://www.ifpi.org/" target="_blank" rel="noopener noreferrer" class="source-link">IFPI 2026 ↗</a> ·
+              <a href="https://www.cisac.org/" target="_blank" rel="noopener noreferrer" class="source-link">CISAC 2026 ↗</a> ·
+              <a href="https://artists.spotify.com/en/help/article/track-monetization-eligibility" target="_blank" rel="noopener noreferrer" class="source-link">Política Spotify ↗</a>
+            </div>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', '')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Dois Cards de Dados da Ucrânia (Opção 1: zero repetição com o simulador) -->
+        <div class="two-col-grid" style="margin-top: 0; margin-bottom: 28px;">
+          <!-- Card A: Salto no Consumo Local -->
+          <article class="surface-card border-ok">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-eyebrow">CASO UCRÂNIA · COMPORTAMENTO DE CONSUMO</p>
+                  <h3 class="chart-title">Salto no Consumo Local (33% → 57%)</h3>
+                </div>
+                <span class="metric-badge tone-ok">+24 p.p.</span>
+              </div>
+
+              <p class="chart-desc">
+                Participação das músicas em idioma ucraniano na preferência do público doméstico entre o período anterior à invasão e 2025.
+              </p>
+
+              <div class="svg-wrap">
+                <svg viewBox="0 0 400 168" role="img" aria-label="Gráfico comparativo mostrando o avanço de 33 por cento antes da invasão para 57 por cento em 2025 na preferência por músicas em idioma ucraniano">
+                  <line x1="20" y1="130" x2="380" y2="130" stroke="#E5E2DC" stroke-width="1.5" />
+
+                  <rect x="66" y="75" width="84" height="55" rx="6" fill="#9CA3AF" />
+                  <text x="108" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#525A65">33%</text>
+                  <text x="108" y="151" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1A1D21">Antes da invasão</text>
+
+                  <path d="M 164 82 Q 200 42 236 46" fill="none" stroke="#1E5A3E" stroke-width="2" stroke-dasharray="4 3" />
+                  <polygon points="239,46 229,41 231,51" fill="#1E5A3E" />
+                  <text x="200" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1E5A3E">+24 p.p.</text>
+
+                  <rect x="250" y="34" width="84" height="96" rx="6" fill="#1E5A3E" />
+                  <text x="292" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#1E5A3E">57%</text>
+                  <text x="292" y="151" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1A1D21">Em 2025</text>
+                </svg>
+              </div>
+
+              <div class="callout-note">
+                <strong class="mono" style="color: var(--ok);">80%</strong> dos ouvintes que não cresceram falando ucraniano apontaram a música como decisiva na transição para o idioma local no dia a dia.
+              </div>
+            </div>
+
+            <div class="card-source-footer">
+              <div>
+                <a href="https://ui.org.ua/en/" target="_blank" rel="noopener noreferrer" class="source-link">Ukrainian Institute ↗</a> ·
+                <a href="https://www.musicexportukraine.com/" target="_blank" rel="noopener noreferrer" class="source-link">Pesquisas locais ↗</a>
+              </div>
+              <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Ukrainian Institute')">
+                Fontes &amp; Metodologia
+              </button>
+            </div>
+          </article>
+
+          <!-- Card B: Lançamentos Fora do Repasse (Foco exclusivo no dado ucraniano e causa prática) -->
+          <article class="surface-card border-crimson">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-eyebrow">CASO UCRÂNIA · RETORNO NO STREAMING</p>
+                  <h3 class="chart-title">Lançamentos Fora do Repasse (79,7%)</h3>
+                </div>
+                <span class="metric-badge tone-crimson">79,7%</span>
+              </div>
+
+              <p class="chart-desc">
+                Proporção de lançamentos ucranianos no Spotify que ficaram abaixo de 1.000 reproduções anuais.
+              </p>
+
+              <div class="split-bar-block" role="img" aria-label="Barra dividida: 79,7 por cento abaixo de 1.000 plays e 20,3 por cento com 1.000 plays ou mais">
+                <div class="split-bar-track">
+                  <div class="split-bar-left">79,7%</div>
+                  <div class="split-bar-right">20,3%</div>
+                </div>
+                <div class="split-bar-legend">
+                  <span class="legend-item">
+                    <span class="legend-dot is-crimson" aria-hidden="true"></span>
+                    <span>Abaixo de 1.000 plays</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dot is-navy" aria-hidden="true"></span>
+                    <span>1.000 plays ou mais</span>
+                  </span>
+                </div>
+              </div>
+
+              <p class="chart-desc" style="margin-bottom: 6px; color: var(--ink-soft);">
+                Sem verba para divulgação, entrada em playlists editoriais ou turnês que gerem busca espontânea, quase quatro em cada cinco lançamentos ucranianos não alcançaram o volume mínimo para receber repasse pela gravação.
+              </p>
+            </div>
+
+            <div class="card-source-footer">
+              <div>
+                <a href="https://www.musicexportukraine.com/" target="_blank" rel="noopener noreferrer" class="source-link">Music Export Ukraine ↗</a> ·
+                <a href="https://artists.spotify.com/en/help/article/track-monetization-eligibility" target="_blank" rel="noopener noreferrer" class="source-link">Política Spotify ↗</a>
+              </div>
+              <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Music Export Ukraine')">
+                Fontes &amp; Metodologia
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. Simulador Interativo Complementar: Gravação vs. Composição -->
+        <div class="interactive-box">
+          <div class="interactive-head">
+            <div class="interactive-head-text">
+              <p class="chart-eyebrow" style="color: var(--crimson); font-weight: 700;">SIMULADOR INTERATIVO · REGRA SPOTIFY (ABRIL/2024)</p>
+              <h3>Na Prática: Gravação vs. Composição</h3>
+              <p>
+                Desde abril de 2024, o Spotify exige no mínimo 1.000 reproduções em 12 meses e um número mínimo de ouvintes únicos para remunerar a gravação (fonograma). Use o controle abaixo para comparar o efeito dessa regra nos direitos de gravação e nos direitos autorais da composição.
+              </p>
+            </div>
+          </div>
+
+          <div class="sim-control-panel">
+            <div class="sim-top-row">
+              <div class="sim-counter">
+                <span id="sim-plays-display" class="sim-counter-num">650</span>
+                <span class="sim-counter-unit">reproduções anuais</span>
+              </div>
+
+              <div class="preset-row" aria-label="Cenários rápidos de reproduções">
+                <button type="button" class="preset-btn" data-preset="300" onclick="setStreamValue(300)">300 plays · Independente</button>
+                <button type="button" class="preset-btn" data-preset="650" onclick="setStreamValue(650)">650 plays · Sem repasse</button>
+                <button type="button" class="preset-btn" data-preset="1000" onclick="setStreamValue(1000)">1.000 plays · Limite</button>
+                <button type="button" class="preset-btn" data-preset="3200" onclick="setStreamValue(3200)">3.200 plays · Elegível</button>
+              </div>
+            </div>
+
+            <div class="threshold-meter">
+              <div class="meter-track">
+                <div id="sim-meter-fill" class="meter-fill" style="width: 13%;"></div>
+                <div class="threshold-marker" aria-hidden="true">
+                  <span class="threshold-flag">Mínimo: 1.000</span>
+                </div>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              id="stream-slider"
+              class="stream-slider"
+              min="0"
+              max="5000"
+              step="50"
+              value="650"
+              aria-label="Selecionar quantidade anual de reproduções no Spotify entre 0 e 5.000"
+            />
+
+            <div class="slider-scale" aria-hidden="true">
+              <span class="mark-0">0</span>
+              <span class="mark-1000">1.000</span>
+              <span class="mark-2500">2.500</span>
+              <span class="mark-5000">5.000</span>
+            </div>
+          </div>
+
+          <!-- Dois cards dinâmicos lado a lado -->
+          <div class="rights-compare-grid">
+            <div id="box-fonograma" class="rights-box is-blocked">
+              <div class="rights-box-head">
+                <h4>Direitos de Gravação (Fonograma)</h4>
+                <span id="badge-fonograma" class="status-chip is-crimson" style="margin-bottom: 0;">Sem repasse</span>
+              </div>
+              <p id="text-fonograma">
+                <strong>Sem repasse: abaixo do mínimo anual.</strong> Com 650 reproduções em 12 meses, a gravação não atinge a marca de 1.000 plays exigida pela plataforma e gera US$ 0,00 de receita de fonograma.
+              </p>
+            </div>
+
+            <div class="rights-box is-composition">
+              <div class="rights-box-head">
+                <h4>Direitos Autorais (Composição)</h4>
+                <span class="status-chip is-ok" style="margin-bottom: 0;">Sem bloqueio de 1.000 plays</span>
+              </div>
+              <p id="text-composicao">
+                Os direitos autorais da composição (letra e melodia) seguem regras próprias de licenciamento editorial e autoral e não sofrem o mesmo bloqueio de 1.000 plays aplicado à gravação. Para que o valor proporcional das <strong id="comp-plays-inline">650</strong> reproduções chegue ao compositor, a obra precisa estar cadastrada com dados corretos.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-source-footer">
+            <div>
+              Fonte:
+              <a href="https://artists.spotify.com/en/help/article/track-monetization-eligibility" target="_blank" rel="noopener noreferrer" class="source-link">
+                Política de Modernização de Royalties do Spotify (2024) ↗
+              </a>
+            </div>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Spotify')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ATO IV · A ENGRENAGEM INVISÍVEL: DIREITOS AUTORAIS E RECIPROCIDADE INTERNACIONAL
+         =================================================================== -->
+    <section id="ato-4" class="act-section is-tinted">
+      <div class="container">
+        <div class="act-header">
+          <p class="act-kicker">Ato IV · Reciprocidade Internacional e Cadastro</p>
+          <h2 class="act-title">A Engrenagem Invisível: Direitos Autorais e Reciprocidade Internacional</h2>
+          <p class="act-lead">
+            Quando a bilheteria local zera e a maioria das faixas fica sem alcance no streaming, a rede de <strong>reciprocidade internacional</strong> entre sociedades autorais se torna um dos poucos canais capazes de enviar dinheiro de forma contínua, atravessando fronteiras até compositores deslocados ou em zonas de conflito. Na prática, reciprocidade internacional é o sistema de contratos entre entidades de países diferentes que permite cobrar o uso de uma música no exterior e repassar o valor ao país de origem do autor.
+          </p>
+        </div>
+
+        <!-- 2 cards reais da CISAC lado a lado -->
+        <div class="two-col-grid" style="margin-top: 0; margin-bottom: 28px;">
+          <article class="surface-card">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-eyebrow">Iniciativa CISAC · +30 Sociedades Autorais</p>
+                  <h3 class="chart-title">Creators for Ukraine</h3>
+                </div>
+                <span class="metric-badge tone-amber">€ 1,4 milhão</span>
+              </div>
+              <p class="chart-desc" style="margin-bottom: 6px;">
+                Mais de 30 sociedades de gestão coletiva se uniram sob coordenação da CISAC para levantar € 1,4 milhão em auxílio emergencial a criadores ucranianos e para manter em operação a estrutura local de gestão de direitos.
+              </p>
+            </div>
+            <div class="card-source-footer">
+              <a href="https://www.cisac.org/Newsroom/news-releases" target="_blank" rel="noopener noreferrer" class="source-link">
+                Fonte: CISAC · Creators for Ukraine ↗
+              </a>
+              <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Creators for Ukraine')">
+                Fontes &amp; Metodologia
+              </button>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-eyebrow">Campanha CISAC · Execução Global</p>
+                  <h3 class="chart-title">Songs for Ukraine</h3>
+                </div>
+                <span class="metric-badge tone-navy">Execução Global</span>
+              </div>
+              <p class="chart-desc" style="margin-bottom: 6px;">
+                Iniciativa coordenada entre sociedades autorais para incentivar rádios, emissoras e plataformas digitais de outros países a programarem músicas ucranianas, gerando fluxo real de direitos autorais via acordos de reciprocidade.
+              </p>
+            </div>
+            <div class="card-source-footer">
+              <a href="https://www.cisac.org/" target="_blank" rel="noopener noreferrer" class="source-link">
+                Fonte: CISAC · Songs for Ukraine ↗
+              </a>
+              <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'Songs for Ukraine')">
+                Fontes &amp; Metodologia
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Simulador de Fluxo Internacional -->
+        <div class="interactive-box">
+          <div class="interactive-head">
+            <div class="interactive-head-text">
+              <p class="chart-eyebrow" style="color: var(--navy); font-weight: 700;">SIMULADOR DE RASTREABILIDADE</p>
+              <h3>Siga 1 Execução no Exterior até o Compositor</h3>
+              <p>
+                Acompanhe o trajeto do dinheiro desde o momento em que a música toca fora do país até chegar ao titular. Alterne a qualidade do cadastro para ver onde o repasse trava quando faltam dados.
+              </p>
+            </div>
+
+            <div class="segmented-toggle" role="group" aria-label="Alternar qualidade do cadastro de dados">
+              <button type="button" id="btn-meta-clean" class="segmented-btn" onclick="setMetadataScenario('clean')">
+                Cadastro Completo (ISWC · ISRC · IPI)
+              </button>
+              <button type="button" id="btn-meta-broken" class="segmented-btn" onclick="setMetadataScenario('broken')">
+                Falha de Cadastro (Dados Incompletos)
+              </button>
+            </div>
+          </div>
+
+          <div id="pipeline-grid" class="pipeline-grid"></div>
+
+          <!-- Glossário compacto dos 3 identificadores -->
+          <div class="glossary-box">
+            <p class="glossary-title">O que significa cada código de identificação musical</p>
+            <div class="glossary-grid">
+              <div class="glossary-item">
+                <p class="glossary-code">ISWC</p>
+                <p>
+                  Código internacional único que identifica a <strong>composição</strong> (letra e melodia), permitindo rastrear a obra em qualquer país.
+                </p>
+              </div>
+              <div class="glossary-item">
+                <p class="glossary-code">ISRC</p>
+                <p>
+                  Código internacional que identifica cada <strong>gravação específica (fonograma)</strong>, diferenciando a versão de estúdio de uma versão ao vivo.
+                </p>
+              </div>
+              <div class="glossary-item">
+                <p class="glossary-code">IPI</p>
+                <p>
+                  Número internacional que identifica cada <strong>compositor, autor ou editora</strong> titular dos direitos nas bases das sociedades autorais.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-source-footer">
+            <div>
+              Fontes:
+              <a href="https://www.cisac.org/" target="_blank" rel="noopener noreferrer" class="source-link">CISAC ↗</a> ·
+              <a href="https://www.wipo.int/copyright/en/management/" target="_blank" rel="noopener noreferrer" class="source-link">WIPO / OMPI · Gestão Coletiva e Identificadores ↗</a>
+            </div>
+            <button type="button" class="source-modal-trigger" onclick="openSourcesModal('Todas', 'WIPO')">
+              Fontes &amp; Metodologia
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ATO V · O MAPA GLOBAL: COMO CONFLITOS AFETAM A MÚSICA PELO MUNDO
+         =================================================================== -->
+    <section id="ato-5" class="act-section">
+      <div class="container">
+        <div class="act-header">
+          <p class="act-kicker is-amber">Ato V · Panorama Comparado</p>
+          <h2 class="act-title">O Mapa Global: Como Conflitos Afetam a Música pelo Mundo</h2>
+          <p class="act-lead">
+            O impacto econômico visto na Ucrânia é apenas uma das faces do problema. Em outros conflitos, o ataque atinge diretamente a liberdade de tocar, destrói o patrimônio físico ou exige décadas de reconstrução comunitária no pós-guerra.
+          </p>
+        </div>
+
+        <p class="grid-hint">Clique em qualquer região para abrir o caso completo imediatamente abaixo da linha selecionada:</p>
+
+        <!-- Grade 2x2 desktop / 1 coluna mobile com RowAwareGrid -->
+        <div id="grid-ato-5" class="row-grid cols-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ATO VI · O QUE A GUERRA REVELA SOBRE O VALOR REAL DA MÚSICA
+         (TEXTO EXATO APROVADO PALAVRA POR PALAVRA)
+         =================================================================== -->
+    <section id="ato-6" class="act-section is-tinted" style="border-bottom: none;">
+      <div class="container">
+        <div class="act-header">
+          <p class="act-kicker">Ato VI · Reflexão e Conclusões Estratégicas</p>
+          <h2 class="act-title">O que a guerra revela sobre o valor real da música</h2>
+        </div>
+
+        <!-- 3 parágrafos de abertura (exatos) -->
+        <div class="editorial-manifesto">
+          <p>
+            Em tempos de paz, a facilidade de acesso faz a música parecer um produto secundário. Ela toca no fundo de um vídeo, no transporte ou no supermercado por poucos reais ao mês. Como acontece com a água encanada ou a energia elétrica, a abundância torna esse serviço invisível no dia a dia. Só percebemos o peso que ele tem quando falta.
+          </p>
+          <p>
+            Os cenários de conflito quebram essa ilusão. Desde a formação das primeiras sociedades, a música cumpre funções práticas de organização, memória e coesão. Na guerra, isso aparece sem filtros: prisioneiros recorrem a canções para preservar a sanidade em cativeiro, soldados usam cantos para manter o ritmo e a moral, e populações deslocadas preservam seu idioma e sua identidade por meio do repertório local. Mesmo quando cidades e instituições físicas são destruídas, a música continua presente.
+          </p>
+          <p>
+            Se a música ocupa esse espaço na vida humana, o mercado que a sustenta precisa ser levado a sério. Isso vale tanto para quem sobe ao palco quanto para quem raramente aparece para o público: compositores que não fazem shows, equipes técnicas e profissionais de direitos autorais. Fora do setor, a gestão coletiva costuma ser vista como burocracia ou cobrança de taxa. O que os dados de conflito mostram é o oposto. Esse trabalho combina impacto humano direto com alto rigor técnico. Sem cadastro preciso, bases de dados organizadas e acordos internacionais funcionando, a solidariedade vira apenas discurso e o dinheiro nunca chega ao criador.
+          </p>
+        </div>
+
+        <h3 class="lessons-subtitle">Cinco lições estratégicas para o mercado da música</h3>
+
+        <!-- 5 Cards estratégicos numerados (01 a 05, textos exatos) -->
+        <div class="lessons-grid">
+          <article class="lesson-card">
+            <span class="lesson-num">01</span>
+            <h4>A abundância em tempos de paz distorce a percepção de valor</h4>
+            <p>
+              O consumidor trata a música como entretenimento descartável na rotina normal, mas reage a ela como necessidade básica em situações extremas. O mercado, porém, continua precificando a faixa gravada como um bem abundante de baixo retorno unitário. Esse descompasso ajuda a explicar por que a relevância social de uma obra raramente se converte sozinha em sustentabilidade financeira para quem a produziu.
+            </p>
+          </article>
+
+          <article class="lesson-card">
+            <span class="lesson-num">02</span>
+            <h4>A cadeia musical depende de profissionais que o público não vê</h4>
+            <p>
+              Quando falamos em renda na música, a atenção costuma ir para shows e patrocínios. Essa visão deixa de fora uma parte essencial da indústria: o compositor que não é intérprete. Sem bilheteria ou agenda de turnês, esse profissional depende quase integralmente da remuneração por execução pública e reprodução. Proteger esse elo é condição básica para que novas obras continuem sendo escritas.
+            </p>
+          </article>
+
+          <article class="lesson-card">
+            <span class="lesson-num">03</span>
+            <h4>O modelo de streaming foi desenhado para escala, não para resiliência cultural</h4>
+            <p>
+              Plataformas digitais operam sob uma lógica clara de volume, retenção e alcance global. Regras como pisos mínimos de reproduções anuais fazem sentido dentro da estrutura de custos dessas plataformas, mas deixam claro um risco real: depender de um único canal de distribuição concentra demais o poder de visibilidade. Quando um país perde verba de divulgação e infraestrutura local, o algoritmo apenas segue sua métrica comercial, deixando grande parte da produção local sem retorno financeiro.
+            </p>
+          </article>
+
+          <article class="lesson-card">
+            <span class="lesson-num">04</span>
+            <h4>Governança de dados é infraestrutura financeira, não papelada</h4>
+            <p>
+              O trajeto de um royalty entre dois países só acontece porque existem padrões internacionais de identificação, como ISWC, ISRC e IPI, além de auditoria constante de repertório. Em mercados estáveis, falhas de cadastro geram perda silenciosa de receita. Em contextos de guerra, essas mesmas falhas bloqueiam uma das poucas fontes de renda capazes de cruzar fronteiras e alcançar criadores deslocados. Tratar metadados com rigor é uma decisão estratégica de negócio.
+            </p>
+          </article>
+
+          <article class="lesson-card is-full">
+            <span class="lesson-num">05</span>
+            <h4>Rastreabilidade de autoria e reciprocidade definem o futuro do setor</h4>
+            <p>
+              Olhando para frente, catálogos locais enfrentam duas pressões simultâneas: a forte dependência de algoritmos globais para alcançar audiência e a entrada acelerada de grandes volumes de áudio gerado por inteligência artificial. Nesse ambiente, saber exatamente quem criou cada obra, garantir que ela seja identificada corretamente e contar com redes internacionais de reciprocidade deixa de parecer uma herança do passado. Passa a ser uma ferramenta central para preservar a autoria humana e a diversidade cultural no mercado da música.
+            </p>
+          </article>
+        </div>
+
+        <!-- Banner de acesso ao dossiê de fontes -->
+        <div class="dossier-banner">
+          <div class="dossier-banner-text">
+            <p class="dossier-banner-kicker">Verificação Documental</p>
+            <h3>Consulte o dossiê completo de Fontes &amp; Metodologia</h3>
+            <p>
+              Todos os números, regras comerciais e casos analisados nesta página estão ligados diretamente às 12 fontes primárias oficiais, com filtros por tema e links externos para consulta.
+            </p>
+          </div>
+          <button type="button" class="btn-white" onclick="openSourcesModal()">
+            Abrir Fontes &amp; Metodologia (12)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ EDITORIAL ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-project">A Economia Invisível da Música na Guerra</p>
+          <p class="footer-author">Estudo autoral desenvolvido por Lívia Teixeira Campinas Maximo</p>
+          <p class="footer-meta">
+            GitHub:
+            <a href="https://github.com/liviamaximo" target="_blank" rel="noopener noreferrer" class="source-link">
+              https://github.com/liviamaximo ↗
+            </a>
+          </p>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="btn-outline" onclick="openSourcesModal()">
+            Fontes &amp; Metodologia (12)
+          </button>
+          <a href="#topo" class="btn-outline">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PESQUISÁVEL · FONTES & METODOLOGIA (12) ==================== -->
+  <div
+    id="sources-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sources-modal-title"
+  >
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="chart-eyebrow" style="color: var(--navy); font-weight: 700;">Dossiê Documental</p>
+          <h2 id="sources-modal-title">Fontes &amp; Metodologia (12)</h2>
+        </div>
+        <button
+          type="button"
+          id="modal-close-x"
+          class="modal-close-x"
+          aria-label="Fechar janela de fontes"
+          onclick="closeSourcesModal()"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-controls">
+        <input
+          type="text"
+          id="sources-search"
+          class="search-input"
+          placeholder="Buscar por organização, relatório ou tema (ex: IFPI, CISAC, Spotify, WIPO, UNESCO, ECAD)..."
+          oninput="renderSourcesModalList()"
+        />
+
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar fontes por categoria">
+          <button type="button" class="filter-tab" data-cat="Todas" onclick="setSourceCategory('Todas')">Todas (12)</button>
+          <button type="button" class="filter-tab" data-cat="Direitos Autorais" onclick="setSourceCategory('Direitos Autorais')">Direitos Autorais</button>
+          <button type="button" class="filter-tab" data-cat="Mercado & Streaming" onclick="setSourceCategory('Mercado & Streaming')">Mercado &amp; Streaming</button>
+          <button type="button" class="filter-tab" data-cat="Liberdade Artística & Patrimônio" onclick="setSourceCategory('Liberdade Artística & Patrimônio')">Liberdade &amp; Patrimônio</button>
+          <button type="button" class="filter-tab" data-cat="Estudos de Caso" onclick="setSourceCategory('Estudos de Caso')">Estudos de Caso</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="sources-list" class="sources-list"></div>
+
+        <div class="methodology-box">
+          <h3>Nota Metodológica</h3>
+          <ul>
+            <li>
+              <strong>Separação entre música gravada e direitos autorais:</strong> os US$ 31,7 bilhões do IFPI Global Music Report 2026 representam receitas da música gravada (fonogramas). Já os € 14,06 bilhões da CISAC 2026 representam a arrecadação global de direitos autorais musicais feita por sociedades de compositores e editores. São duas camadas jurídicas distintas do mesmo mercado.
+            </li>
+            <li>
+              <strong>Alcance da regra do Spotify (abril de 2024):</strong> a exigência de 1.000 reproduções em 12 meses e piso mínimo de ouvintes únicos vale para os royalties de gravação (fonograma). Os direitos autorais de composição seguem regras próprias de licenciamento editorial e autoral, dependendo de cadastro correto (ISWC, ISRC e IPI) para que o repasse chegue ao titular.
+            </li>
+            <li>
+              <strong>Critério de apuração:</strong> todos os indicadores, programas e estudos de caso apresentados nesta página se apoiam diretamente nas 12 fontes listadas acima.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span>Pressione ESC ou clique fora para fechar</span>
+        <button type="button" class="btn-outline" onclick="closeSourcesModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT PURO (ZERO DEPENDÊNCIAS) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. UTILITÁRIOS
+      // =======================================================================
+      function formatNumberPT(val) {
+        return new Intl.NumberFormat('pt-BR').format(val);
+      }
+
+      // =======================================================================
+      // 2. COMPONENTE REUTILIZÁVEL: RowAwareGrid (ATOS I, II E V)
+      //    Abre o painel detalhado logo abaixo da linha visual do card clicado,
+      //    com seta superior alinhada ao centro horizontal do card e recálculo
+      //    automático ao redimensionar a tela.
+      // =======================================================================
+      const activeGrids = [];
+
+      class RowAwareGrid {
+        /**
+         * @param {string} containerId - ID do elemento .row-grid
+         * @param {Array<Object>} items - Lista de cartões e respectivos conteúdos
+         */
+        constructor(containerId, items) {
+          this.container = document.getElementById(containerId);
+          this.items = items;
+          this.openIndex = null;
+          this.panelEl = null;
+
+          if (this.container) {
+            this.renderCards();
+            activeGrids.push(this);
+          }
+        }
+
+        renderCards() {
+          this.container.innerHTML = this.items
+            .map((item, idx) => {
+              const primarySrc = item.sources[0];
+              return `
+                <div class="row-card tone-${item.tone}" data-row-card="true" data-index="${idx}" role="button" tabindex="0" aria-expanded="false">
+                  <div>
+                    <div class="row-card-top">
+                      <span class="tag-pill tone-${item.tone}">${item.tag}</span>
+                      <span class="card-short-source" title="${item.shortSource}">${item.shortSource}</span>
+                    </div>
+                    <h3 class="row-card-title">${item.title}</h3>
+                    <p class="row-card-summary">${item.summary}</p>
+                  </div>
+
+                  <div class="row-card-footer">
+                    <span class="row-card-cue" data-cue-label="true">Ver detalhes ↓</span>
+                    <a
+                      href="${primarySrc.url}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="card-direct-source"
+                      data-stop-card="true"
+                    >
+                      Fonte: ${primarySrc.shortLabel || primarySrc.label} ↗
+                    </a>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          const cards = this.container.querySelectorAll('[data-row-card="true"]');
+          cards.forEach((card) => {
+            card.addEventListener('click', (e) => {
+              if (e.target && e.target.closest('[data-stop-card="true"]')) {
+                return;
+              }
+              const idx = Number(card.getAttribute('data-index'));
+              this.toggle(idx);
+            });
+
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                if (e.target && e.target.closest('[data-stop-card="true"]')) {
+                  return;
+                }
+                e.preventDefault();
+                const idx = Number(card.getAttribute('data-index'));
+                this.toggle(idx);
+              }
+            });
+          });
+        }
+
+        toggle(idx) {
+          if (this.openIndex === idx) {
+            this.close();
+          } else {
+            this.open(idx, false);
+          }
+        }
+
+        close() {
+          if (this.panelEl && this.panelEl.parentNode) {
+            this.panelEl.parentNode.removeChild(this.panelEl);
+          }
+          this.panelEl = null;
+          this.openIndex = null;
+          this.updateCardsVisualState();
+        }
+
+        open(idx, isResize) {
+          try {
+            if (this.panelEl && this.panelEl.parentNode) {
+              this.panelEl.parentNode.removeChild(this.panelEl);
+            }
+
+            const cards = Array.from(this.container.querySelectorAll('[data-row-card="true"]'));
+            const clickedCard = cards[idx];
+            if (!clickedCard) return;
+
+            this.openIndex = idx;
+            this.updateCardsVisualState();
+
+            // Agrupa todos os cartões que estão na mesma linha visual (tolerância de 14px)
+            const clickedTop = clickedCard.getBoundingClientRect().top;
+            const sameRowCards = cards.filter(
+              (c) => Math.abs(c.getBoundingClientRect().top - clickedTop) <= 14
+            );
+            const lastCardInRow = sameRowCards[sameRowCards.length - 1] || clickedCard;
+
+            const item = this.items[idx];
+            const panel = document.createElement('div');
+            panel.className = `row-detail-panel tone-${item.tone}${isResize ? '' : ' is-animated'}`;
+            panel.setAttribute('role', 'region');
+            panel.setAttribute('aria-label', `Detalhes: ${item.title}`);
+
+            const proseHtml = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
+            const sourcesHtml = item.sources
+              .map(
+                (src) =>
+                  `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="source-link">${src.label} ↗</a>`
+              )
+              .join('');
+
+            panel.innerHTML = `
+              <div class="row-detail-pointer" data-pointer="true" aria-hidden="true"></div>
+
+              <div class="panel-header">
+                <div>
+                  <span class="tag-pill tone-${item.tone}">${item.tag}</span>
+                  <h4 class="panel-title">${item.title}</h4>
+                </div>
+                <button type="button" class="panel-close-btn" data-close-panel="true">Fechar ✕</button>
+              </div>
+
+              <div class="panel-body">
+                <div class="panel-prose">${proseHtml}</div>
+
+                <aside class="panel-aside">
+                  <div>
+                    <p class="panel-stat-label">${item.statLabel}</p>
+                    <p class="panel-stat-value tone-${item.tone}">${item.statValue}</p>
+                    <p class="panel-stat-note">${item.statNote}</p>
+                  </div>
+
+                  <div class="panel-sources">
+                    <p class="panel-sources-heading">Fontes oficiais</p>
+                    <div class="panel-sources-links">${sourcesHtml}</div>
+                    <button type="button" class="source-modal-trigger" data-open-modal="true">
+                      Abrir em Fontes &amp; Metodologia (12)
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            `;
+
+            // Insere o painel logo após o último card da linha clicada
+            lastCardInRow.insertAdjacentElement('afterend', panel);
+            this.panelEl = panel;
+
+            const closeBtn = panel.querySelector('[data-close-panel="true"]');
+            if (closeBtn) {
+              closeBtn.addEventListener('click', () => this.close());
+            }
+
+            const modalBtn = panel.querySelector('[data-open-modal="true"]');
+            if (modalBtn) {
+              modalBtn.addEventListener('click', () => {
+                window.openSourcesModal('Todas', item.modalQuery || '');
+              });
+            }
+
+            requestAnimationFrame(() => {
+              this.alignPointer(clickedCard, panel);
+            });
+          } catch (err) {
+            console.error('Erro ao expandir painel RowAwareGrid:', err);
+          }
+        }
+
+        alignPointer(clickedCard, panel) {
+          const pointer = panel.querySelector('[data-pointer="true"]');
+          if (!pointer) return;
+          const cardRect = clickedCard.getBoundingClientRect();
+          const panelRect = panel.getBoundingClientRect();
+          const targetX = cardRect.left + cardRect.width / 2 - panelRect.left;
+          const clampedX = Math.max(24, Math.min(panelRect.width - 24, targetX));
+          pointer.style.left = `${clampedX}px`;
+        }
+
+        updateCardsVisualState() {
+          const cards = this.container.querySelectorAll('[data-row-card="true"]');
+          cards.forEach((card) => {
+            const idx = Number(card.getAttribute('data-index'));
+            const isOpen = idx === this.openIndex;
+            const cue = card.querySelector('[data-cue-label="true"]');
+            card.classList.toggle('is-open', isOpen);
+            card.setAttribute('aria-expanded', String(isOpen));
+            if (cue) {
+              cue.textContent = isOpen ? 'Fechar ↑' : 'Ver detalhes ↓';
+            }
+          });
+        }
+
+        recalculateOnResize() {
+          if (this.openIndex !== null) {
+            this.open(this.openIndex, true);
+          }
+        }
+      }
+
+      // =======================================================================
+      // 3. DADOS DOS ATOS I, II E V (PORTUGUÊS CLARO, PROFISSIONAL E DIRETO)
+      // =======================================================================
+      const ato1Data = [
+        {
+          tag: 'Frente 01',
+          tone: 'ok',
+          shortSource: 'UNESCO',
+          title: 'Preservação de Identidade e Idioma',
+          summary: 'Quando escolas, teatros e bairros são destruídos, o repertório local mantém vivos a língua, a memória coletiva e o senso de pertencimento.',
+          paragraphs: [
+            'A UNESCO reconhece a música e as tradições orais como parte do Patrimônio Cultural Imaterial em Emergências. Em situações de guerra e deslocamento forçado, o repertório musical funciona como vínculo concreto de continuidade para famílias que perderam suas casas e referências físicas.',
+            'O impacto aparece nos números da Ucrânia: a preferência do público por músicas em idioma ucraniano saltou de 33% antes da invasão para 57% em 2025, e 80% das pessoas que não cresceram falando o idioma apontaram a música como decisiva na adoção da língua local.'
+          ],
+          statLabel: 'Função documentada',
+          statValue: 'Memória e idioma',
+          statNote: 'Reconhecida pela UNESCO como patrimônio vivo essencial para comunidades em deslocamento forçado.',
+          modalQuery: 'UNESCO',
+          sources: [
+            { label: 'UNESCO: Patrimônio Cultural Imaterial em Emergências', shortLabel: 'UNESCO', url: 'https://ich.unesco.org/en/emergencies' },
+            { label: 'Ukrainian Institute', shortLabel: 'Ukrainian Institute', url: 'https://ui.org.ua/en/' }
+          ]
+        },
+        {
+          tag: 'Frente 02',
+          tone: 'navy',
+          shortSource: 'Musicians Without Borders',
+          title: 'Coesão Social e Apoio Psicológico',
+          summary: 'Iniciativas documentadas em regiões de conflito e pós-conflito, como Bósnia, Kosovo e Palestina, utilizam a música para organizar comunidades deslocadas e reconstruir laços sociais.',
+          paragraphs: [
+            'Em áreas atingidas por violência prolongada, programas musicais estruturados ajudam crianças, jovens e adultos a lidar com traumas, recuperar rotinas coletivas e reconstruir confiança dentro da comunidade.',
+            'A organização Musicians Without Borders documenta essa prática há anos na Bósnia, na Palestina, em Ruanda e no Kosovo. Um dos exemplos mais conhecidos é a Mitrovica Rock School, que reúne jovens de lados etnicamente divididos no Kosovo para ensaiar e compor juntos.'
+          ],
+          statLabel: 'Caso de referência',
+          statValue: 'Mitrovica Rock School',
+          statNote: 'Projeto no Kosovo mantido pela Musicians Without Borders para aproximar jovens de comunidades separadas.',
+          modalQuery: 'Musicians Without Borders',
+          sources: [
+            { label: 'Musicians Without Borders: Relatórios de Impacto', shortLabel: 'Musicians Without Borders', url: 'https://www.musicianswithoutborders.org/' }
+          ]
+        },
+        {
+          tag: 'Frente 03',
+          tone: 'crimson',
+          shortSource: 'Freemuse',
+          title: 'Alvo de Controle Político',
+          summary: 'O fato de regimes e grupos armados proibirem instrumentos, perseguirem músicos e destruírem espaços culturais comprova na prática o poder de mobilização da música.',
+          paragraphs: [
+            'Se a música fosse apenas passatempo sem peso social, não estaria entre os primeiros alvos em conflitos e regimes autoritários. O relatório anual State of Artistic Freedom, publicado pela Freemuse, cataloga prisões de músicos, proibição legal de apresentações, exílio forçado e destruição de espaços culturais.',
+            'O monitoramento mostra também formas mais silenciosas de pressão, como autocensura e limitações de alcance em plataformas digitais durante períodos de polarização.'
+          ],
+          statLabel: 'Observatório global',
+          statValue: 'Censura e repressão',
+          statNote: 'Relatórios anuais State of Artistic Freedom (2025/2026) documentam violações verificadas contra músicos.',
+          modalQuery: 'Freemuse',
+          sources: [
+            { label: 'Freemuse: State of Artistic Freedom', shortLabel: 'Freemuse', url: 'https://freemuse.org/' }
+          ]
+        }
+      ];
+
+      const ato2Data = [
+        {
+          tag: 'Pilar 01',
+          tone: 'navy',
+          shortSource: 'IFPI / Mercado ao Vivo',
+          title: '01 · Palco e Shows ao Vivo',
+          summary: 'Venda de ingressos, turnês e eventos presenciais. Depende de segurança, circulação de público e infraestrutura local.',
+          paragraphs: [
+            'Em tempos normais, os shows são uma das fontes de caixa mais diretas para cantores, bandas, músicos acompanhantes e equipes técnicas de som e luz. Além da bilheteria, apresentações ao vivo também geram direitos autorais sobre as músicas tocadas no repertório.',
+            'Por depender de locais abertos, energia elétrica, transporte e público disposto a sair de casa, o mercado ao vivo é o primeiro pilar a parar completamente quando um conflito começa.'
+          ],
+          statLabel: 'Exposição a crises',
+          statValue: 'Paralisação imediata',
+          statNote: 'Toques de recolher, bombardeios e evacuações interrompem agendas de shows de um dia para o outro.',
+          modalQuery: 'IFPI',
+          sources: [
+            { label: 'IFPI: Global Music Report 2026', shortLabel: 'IFPI', url: 'https://www.ifpi.org/' }
+          ]
+        },
+        {
+          tag: 'Pilar 02',
+          tone: 'navy',
+          shortSource: 'IFPI 2026',
+          title: '02 · Streaming e Gravação (Fonograma)',
+          summary: 'Plataformas digitais como Spotify, Apple Music e YouTube pagam conforme o volume de reproduções, seguindo regras comerciais e algoritmos globais.',
+          paragraphs: [
+            'No mercado musical, fonograma é a gravação específica de uma música. As plataformas de streaming reúnem a receita de assinaturas e anúncios e a distribuem conforme a participação de cada gravação no total de reproduções, repassando os valores a gravadoras, distribuidoras e artistas.',
+            'Segundo o IFPI Global Music Report 2026, o streaming representa cerca de 69% dos US$ 31,7 bilhões movimentados pela música gravada no mundo. Na prática, porém, transformar reproduções em renda relevante exige divulgação constante, presença em playlists e alto volume de ouvintes.'
+          ],
+          statLabel: 'Faturamento global gravado',
+          statValue: 'US$ 31,7 bi',
+          statNote: 'Receita global da música gravada em 2025, impulsionada pelo streaming (IFPI 2026).',
+          modalQuery: 'IFPI',
+          sources: [
+            { label: 'IFPI: Global Music Report 2026', shortLabel: 'IFPI 2026', url: 'https://www.ifpi.org/' }
+          ]
+        },
+        {
+          tag: 'Pilar 03',
+          tone: 'ok',
+          shortSource: 'CISAC · WIPO · ECAD',
+          title: '03 · Direitos Autorais (Execução Pública)',
+          summary: 'Quando uma música toca no rádio, na TV, em bares, cinemas ou shows, sociedades de gestão coletiva (como o ECAD no Brasil) arrecadam e repassam o valor aos compositores e demais titulares, conectadas mundialmente pela CISAC.',
+          paragraphs: [
+            'Execução pública é o uso de músicas em espaços de acesso coletivo ou transmissões públicas, como rádios, TVs, cinemas, bares, hotéis, shows e serviços online. Essa remuneração protege quem escreveu a obra (compositores, letristas e editores), inclusive profissionais que nunca sobem a um palco.',
+            'Como nenhum compositor conseguiria cobrar individualmente milhares de rádios e estabelecimentos pelo mundo, existem as sociedades de gestão coletiva, como o ECAD no Brasil. Elas se conectam globalmente por meio da CISAC, seguindo padrões de direitos autorais documentados pela WIPO/OMPI.'
+          ],
+          statLabel: 'Arrecadação global CISAC',
+          statValue: '€ 14,06 bi',
+          statNote: 'Total mundial arrecadado em direitos autorais musicais pelas sociedades ligadas à CISAC (2026).',
+          modalQuery: 'CISAC',
+          sources: [
+            { label: 'CISAC: Global Collections Report 2026', shortLabel: 'CISAC 2026', url: 'https://www.cisac.org/' },
+            { label: 'WIPO / OMPI: Gestão Coletiva', shortLabel: 'WIPO', url: 'https://www.wipo.int/copyright/en/management/' },
+            { label: 'ECAD: Gestão Coletiva no Brasil', shortLabel: 'ECAD', url: 'https://www4.ecad.org.br/' }
+          ]
+        }
+      ];
+
+      const ato5Data = [
+        {
+          tag: 'Caso 01 · Colapso de Mercado',
+          tone: 'navy',
+          shortSource: 'CISAC · MEU · Ukrainian Inst.',
+          title: 'Ucrânia · Colapso de Mercado e Infraestrutura',
+          summary: 'A preferência por músicas em ucraniano sobe de 33% para 57%, mas o fim dos shows e a falta de divulgação travam a receita local.',
+          paragraphs: [
+            'O cenário ucraniano mostra com clareza o contraste entre relevância cultural e faturamento. Enquanto o público abraçou o repertório no idioma local, a guerra paralisou eventos presenciais e deixou 79,7% dos lançamentos ucranianos no Spotify abaixo de 1.000 plays anuais.',
+            'Com a economia interna enfraquecida, a rede de gestão coletiva ganhou peso direto: mais de 30 sociedades ligadas à CISAC mobilizaram € 1,4 milhão via Creators for Ukraine e ampliaram execuções internacionais com a campanha Songs for Ukraine.'
+          ],
+          statLabel: 'Contraste central',
+          statValue: '57% vs. 79,7%',
+          statNote: 'Alta demanda cultural no idioma local ao mesmo tempo em que a maioria das faixas fica sem repasse no streaming.',
+          modalQuery: 'Ukrainian',
+          sources: [
+            { label: 'CISAC: Creators for Ukraine', shortLabel: 'CISAC', url: 'https://www.cisac.org/Newsroom/news-releases' },
+            { label: 'Music Export Ukraine', shortLabel: 'MEU', url: 'https://www.musicexportukraine.com/' },
+            { label: 'Ukrainian Institute', shortLabel: 'Ukrainian Inst.', url: 'https://ui.org.ua/en/' }
+          ]
+        },
+        {
+          tag: 'Caso 02 · Repressão Legal',
+          tone: 'crimson',
+          shortSource: 'Freemuse',
+          title: 'Afeganistão e Irã · Proibição Legal e Perseguição',
+          summary: 'Banimento da música sob o Talibã no Afeganistão e restrições rígidas contra cantoras e músicos no Irã eliminam o mercado formal interno.',
+          paragraphs: [
+            'Nesses países, o obstáculo vai além da economia: trata-se de proibição oficial. No Afeganistão, escolas de música foram fechadas, instrumentos destruídos e apresentações banidas, forçando artistas a deixar o país.',
+            'No Irã, o relatório State of Artistic Freedom da Freemuse registra proibições específicas contra mulheres cantoras, processos judiciais contra músicos e controle rígido sobre lançamentos.'
+          ],
+          statLabel: 'Tipo de bloqueio',
+          statValue: 'Proibição estatal',
+          statNote: 'Criminalização da prática musical e expulsão de artistas para o exílio ou atuação clandestina.',
+          modalQuery: 'Freemuse',
+          sources: [
+            { label: 'Freemuse: State of Artistic Freedom', shortLabel: 'Freemuse', url: 'https://freemuse.org/' }
+          ]
+        },
+        {
+          tag: 'Caso 03 · Destruição Física',
+          tone: 'amber',
+          shortSource: 'Freemuse · UNESCO',
+          title: 'Gaza, Sudão e Mianmar · Destruição de Espaços e Acervos',
+          summary: 'Conflitos urbanos e deslocamento em massa destroem conservatórios, estúdios, teatros e arquivos sonoros difíceis de recuperar.',
+          paragraphs: [
+            'Em conflitos prolongados sobre áreas urbanas, o dano recai sobre a própria estrutura física da cultura. Estúdios independentes, escolas de música, rádios comunitárias e acervos de gravações históricas são perdidos em bombardeios e evacuações.',
+            'Levantamentos da UNESCO em emergências e relatórios da Freemuse alertam que a perda desses espaços e registros ameaça a formação de novas gerações de músicos e a preservação da memória sonora local.'
+          ],
+          statLabel: 'Impacto estrutural',
+          statValue: 'Perda de acervos',
+          statNote: 'Destruição de estúdios, espaços culturais e arquivos compromete o patrimônio musical a longo prazo.',
+          modalQuery: 'UNESCO',
+          sources: [
+            { label: 'UNESCO: Patrimônio em Emergências', shortLabel: 'UNESCO', url: 'https://ich.unesco.org/en/emergencies' },
+            { label: 'Freemuse: State of Artistic Freedom', shortLabel: 'Freemuse', url: 'https://freemuse.org/' }
+          ]
+        },
+        {
+          tag: 'Caso 04 · Reconstrução',
+          tone: 'ok',
+          shortSource: 'Musicians Without Borders',
+          title: 'Kosovo, Bósnia e Ruanda · Reconstrução Pós-Conflito',
+          summary: 'Projetos contínuos de educação musical e bandas mistas ajudam a reconectar comunidades divididas após guerras civis.',
+          paragraphs: [
+            'Mesmo depois do fim dos combates, as divisões sociais permanecem por décadas. A Musicians Without Borders trabalha na Bósnia, em Ruanda e no Kosovo formando lideranças comunitárias e oferecendo oficinas musicais para jovens.',
+            'Na Mitrovica Rock School, no Kosovo, jovens de bairros separados por divisões étnicas compõem, ensaiam e sobem ao palco juntos, usando a música como ponto seguro de convivência.'
+          ],
+          statLabel: 'Atuação pós-guerra',
+          statValue: 'Reconexão social',
+          statNote: 'Projetos musicais estruturados apoiam reconciliação comunitária, incluindo a Mitrovica Rock School.',
+          modalQuery: 'Musicians Without Borders',
+          sources: [
+            { label: 'Musicians Without Borders: Relatórios de Impacto', shortLabel: 'Musicians Without Borders', url: 'https://www.musicianswithoutborders.org/' }
+          ]
+        }
+      ];
+
+      // =======================================================================
+      // 4. ATO III · COMPARADOR CENÁRIO DE PAZ VS. CENÁRIO DE CONFLITO ARMADO
+      // =======================================================================
+      const scenarioData = {
+        peace: [
+          {
+            cardClass: 'is-peace',
+            chipClass: 'is-ok',
+            title: 'Palco ao Vivo',
+            badge: 'Em operação normal',
+            text: 'Casas de show, festivais e turnês funcionam com regularidade, garantindo receita direta de bilheteria para artistas e equipes técnicas.',
+            srcLabel: 'IFPI 2026',
+            srcUrl: 'https://www.ifpi.org/'
+          },
+          {
+            cardClass: 'is-peace',
+            chipClass: 'is-ok',
+            title: 'Streaming',
+            badge: 'Descoberta ativa',
+            text: 'Verbas de divulgação, entrada em playlists e agenda de shows geram buscas constantes, ajudando lançamentos a ganhar volume de reproduções.',
+            srcLabel: 'IFPI / Spotify',
+            srcUrl: 'https://artists.spotify.com/en/help/article/track-monetization-eligibility'
+          },
+          {
+            cardClass: 'is-peace',
+            chipClass: 'is-ok',
+            title: 'Direitos Autorais Internacionais',
+            badge: 'Fluxo regular',
+            text: 'A arrecadação doméstica e os repasses vindos do exterior operam em conjunto, remunerando compositores sempre que a obra toca em público.',
+            srcLabel: 'CISAC 2026',
+            srcUrl: 'https://www.cisac.org/'
+          }
+        ],
+        war: [
+          {
+            cardClass: 'is-war',
+            chipClass: 'is-crimson',
+            title: 'Palco ao Vivo',
+            badge: 'Paralisado',
+            text: 'Toques de recolher, bombardeios, convocação militar e deslocamento da população interrompem shows e zeram a bilheteria local.',
+            srcLabel: 'UNESCO / CISAC',
+            srcUrl: 'https://ich.unesco.org/en/emergencies'
+          },
+          {
+            cardClass: 'is-war',
+            chipClass: 'is-crimson',
+            title: 'Streaming',
+            badge: 'Alcance bloqueado',
+            text: 'Sem verba de marketing e sob regras comerciais globais mantidas intactas, quase quatro em cada cinco lançamentos locais ficam sem repasse da gravação.',
+            srcLabel: 'MEU / Spotify',
+            srcUrl: 'https://artists.spotify.com/en/help/article/track-monetization-eligibility'
+          },
+          {
+            cardClass: 'is-resilient',
+            chipClass: 'is-navy',
+            title: 'Direitos Autorais Internacionais',
+            badge: 'Rede que permanece de pé',
+            text: 'Mesmo com a arrecadação interna abalada, execuções em rádios, TVs e plataformas de outros países continuam gerando royalties que cruzam fronteiras via reciprocidade.',
+            srcLabel: 'CISAC: Songs for Ukraine',
+            srcUrl: 'https://www.cisac.org/'
+          }
+        ]
+      };
+
+      window.setScenario = function (mode) {
+        const isWar = mode === 'war';
+        const btnPeace = document.getElementById('btn-scenario-peace');
+        const btnWar = document.getElementById('btn-scenario-war');
+        const grid = document.getElementById('scenario-grid');
+        if (!btnPeace || !btnWar || !grid) return;
+
+        btnPeace.className = `segmented-btn${!isWar ? ' is-active-ok' : ''}`;
+        btnWar.className = `segmented-btn${isWar ? ' is-active-crimson' : ''}`;
+
+        grid.innerHTML = scenarioData[mode]
+          .map(
+            (card) => `
+            <div class="scenario-card ${card.cardClass}">
+              <div>
+                <span class="status-chip ${card.chipClass}">${card.badge}</span>
+                <h4>${card.title}</h4>
+                <p>${card.text}</p>
+              </div>
+              <div class="card-source-footer" style="margin-top: 14px; padding-top: 10px;">
+                <a href="${card.srcUrl}" target="_blank" rel="noopener noreferrer" class="source-link">
+                  Fonte: ${card.srcLabel} ↗
+                </a>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      };
+
+      // =======================================================================
+      // 5. ATO III · SIMULADOR INTERATIVO SPOTIFY (GRAVAÇÃO VS. COMPOSIÇÃO)
+      // =======================================================================
+      function updateStreamSimulator(raw) {
+        const plays = Math.max(0, Math.min(5000, Number(raw) || 0));
+        const eligible = plays >= 1000;
+        const pct = (plays / 5000) * 100;
+        const formatted = formatNumberPT(plays);
+
+        const displayEl = document.getElementById('sim-plays-display');
+        const sliderEl = document.getElementById('stream-slider');
+        const fillEl = document.getElementById('sim-meter-fill');
+        const boxEl = document.getElementById('box-fonograma');
+        const badgeEl = document.getElementById('badge-fonograma');
+        const textEl = document.getElementById('text-fonograma');
+        const compInlineEl = document.getElementById('comp-plays-inline');
+
+        if (!displayEl || !sliderEl || !fillEl || !boxEl || !badgeEl || !textEl) return;
+
+        displayEl.textContent = formatted;
+        sliderEl.value = String(plays);
+        sliderEl.classList.toggle('is-eligible', eligible);
+
+        fillEl.style.width = `${pct}%`;
+        fillEl.classList.toggle('is-eligible', eligible);
+
+        if (compInlineEl) {
+          compInlineEl.textContent = formatted;
+        }
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          const val = Number(btn.getAttribute('data-preset'));
+          btn.classList.toggle('is-active', val === plays);
+        });
+
+        if (!eligible) {
+          boxEl.className = 'rights-box is-blocked';
+          badgeEl.className = 'status-chip is-crimson';
+          badgeEl.textContent = 'Sem repasse';
+          textEl.innerHTML = `<strong>Sem repasse: abaixo do mínimo anual.</strong> Com ${formatted} reproduções em 12 meses, a gravação não atinge a marca de 1.000 plays exigida pela plataforma e gera US$ 0,00 de receita de fonograma.`;
+        } else {
+          boxEl.className = 'rights-box is-eligible';
+          badgeEl.className = 'status-chip is-navy';
+          badgeEl.textContent = 'Elegível ao repasse';
+          textEl.innerHTML = `<strong>Elegível ao repasse proporcional da gravação.</strong> Com ${formatted} reproduções em 12 meses, a faixa supera o mínimo de 1.000 plays e passa a entrar na divisão de royalties de fonograma (sujeita também ao mínimo interno de ouvintes únicos).`;
+        }
+      }
+
+      window.setStreamValue = function (val) {
+        updateStreamSimulator(val);
+      };
+
+      // =======================================================================
+      // 6. ATO IV · SIMULADOR DE FLUXO INTERNACIONAL (4 ETAPAS)
+      // =======================================================================
+      const flowStages = [
+        {
+          title: '1. Execução no exterior',
+          cleanStatus: 'Confirmada',
+          brokenStatus: 'Confirmada',
+          cleanDesc:
+            'Uma rádio na França ou no Brasil toca a música de um compositor ucraniano dentro da sua programação regular.',
+          brokenDesc:
+            'Uma rádio na França ou no Brasil toca a música normalmente e reporta a execução dentro da sua programação regular.'
+        },
+        {
+          title: '2. Arrecadação local',
+          cleanStatus: 'Arrecadada',
+          brokenStatus: 'Arrecadada',
+          cleanDesc:
+            'A sociedade autoral daquele país cobra o uso da música dentro da licença regular paga pela emissora.',
+          brokenDesc:
+            'A sociedade autoral local cobra o valor normalmente e inicia o cruzamento da planilha de execução com as bases de cadastro.'
+        },
+        {
+          title: '3. Identificação dos dados',
+          cleanStatus: 'Identificada',
+          brokenStatus: 'Falha de cadastro',
+          cleanDesc:
+            'O sistema cruza o código da obra (ISWC), da gravação (ISRC) e do compositor (IPI), confirmando exatamente quem deve receber.',
+          brokenDesc:
+            'Sem código da obra, com titularidade incompleta ou conflito nos percentuais, o sistema não consegue identificar a quem pertence o valor.'
+        },
+        {
+          title: '4. Repasse internacional',
+          cleanStatus: 'Valor recebido',
+          brokenStatus: 'Valor Retido',
+          cleanDesc:
+            'O valor atravessa a fronteira via acordo de reciprocidade internacional e chega ao titular, mesmo deslocado ou em zona de conflito.',
+          brokenDesc:
+            'Sem cadastro atualizado, o dinheiro fica parado em contas de valores não identificados e nunca chega ao compositor.'
+        }
+      ];
+
+      window.setMetadataScenario = function (mode) {
+        const isClean = mode === 'clean';
+        const btnClean = document.getElementById('btn-meta-clean');
+        const btnBroken = document.getElementById('btn-meta-broken');
+        const grid = document.getElementById('pipeline-grid');
+        if (!btnClean || !btnBroken || !grid) return;
+
+        btnClean.className = `segmented-btn${isClean ? ' is-active-ok' : ''}`;
+        btnBroken.className = `segmented-btn${!isClean ? ' is-active-crimson' : ''}`;
+
+        grid.innerHTML = flowStages
+          .map((stage, idx) => {
+            let stepClass = 'pipeline-step';
+            let chipClass = 'status-chip is-ok';
+
+            if (!isClean) {
+              if (idx === 2) {
+                stepClass = 'pipeline-step is-bottleneck';
+                chipClass = 'status-chip is-crimson';
+              } else if (idx === 3) {
+                stepClass = 'pipeline-step is-blocked';
+                chipClass = 'status-chip is-amber';
+              }
+            }
+
+            const arrow =
+              idx < flowStages.length - 1
+                ? '<span class="pipeline-arrow" aria-hidden="true">→</span>'
+                : '';
+
+            return `
+              <div class="${stepClass}">
+                <div>
+                  <span class="${chipClass}">${isClean ? stage.cleanStatus : stage.brokenStatus}</span>
+                  <h4>${stage.title}</h4>
+                  <p>${isClean ? stage.cleanDesc : stage.brokenDesc}</p>
+                </div>
+                ${arrow}
+              </div>
+            `;
+          })
+          .join('');
+      };
+
+      // =======================================================================
+      // 7. MODAL DE FONTES & METODOLOGIA (12 FONTES PRIMÁRIAS VERIFICADAS)
+      // =======================================================================
+      const primarySources = [
+        {
+          id: 1,
+          category: 'Mercado & Streaming',
+          org: 'IFPI',
+          title: 'Global Music Report 2026',
+          desc: 'Relatório anual sobre a receita global da música gravada (US$ 31,7 bilhões em 2025), com abertura por streaming, formato físico, direitos de execução de fonograma, sincronização e downloads.',
+          url: 'https://www.ifpi.org/'
+        },
+        {
+          id: 2,
+          category: 'Direitos Autorais',
+          org: 'CISAC',
+          title: 'Global Collections Report 2026',
+          desc: 'Levantamento global da arrecadação de direitos autorais musicais feita pelas sociedades de gestão coletiva (€ 14,06 bilhões), detalhando receitas digitais, shows, música ambiente, TV e rádio.',
+          url: 'https://www.cisac.org/'
+        },
+        {
+          id: 3,
+          category: 'Direitos Autorais',
+          org: 'CISAC',
+          title: 'Iniciativa Creators for Ukraine',
+          desc: 'Documentação da mobilização de mais de 30 sociedades de gestão coletiva que levantaram € 1,4 milhão em auxílio emergencial a criadores ucranianos e apoio à estrutura local de gestão de direitos.',
+          url: 'https://www.cisac.org/Newsroom/news-releases'
+        },
+        {
+          id: 4,
+          category: 'Direitos Autorais',
+          org: 'CISAC',
+          title: 'Campanha Songs for Ukraine',
+          desc: 'Iniciativa internacional entre sociedades autorais para incentivar rádios, emissoras e plataformas digitais de outros países a programarem músicas ucranianas, sustentando o repasse de royalties via reciprocidade.',
+          url: 'https://www.cisac.org/'
+        },
+        {
+          id: 5,
+          category: 'Mercado & Streaming',
+          org: 'Spotify',
+          title: 'Política de Modernização de Royalties (abril/2024)',
+          desc: 'Regra oficial vigente desde abril de 2024 que exige mínimo de 1.000 reproduções em 12 meses e piso de ouvintes únicos para elegibilidade ao repasse da gravação (fonograma), sem alterar os direitos autorais da composição.',
+          url: 'https://artists.spotify.com/en/help/article/track-monetization-eligibility'
+        },
+        {
+          id: 6,
+          category: 'Estudos de Caso',
+          org: 'Music Export Ukraine',
+          title: 'Relatórios sobre o mercado musical ucraniano',
+          desc: 'Dados da cena independente ucraniana mostrando que 79,7% dos lançamentos locais no Spotify ficaram abaixo de 1.000 plays anuais diante da falta de divulgação e distribuição.',
+          url: 'https://www.musicexportukraine.com/'
+        },
+        {
+          id: 7,
+          category: 'Estudos de Caso',
+          org: 'Ukrainian Institute',
+          title: 'Pesquisas sobre cultura e consumo musical na guerra',
+          desc: 'Levantamentos sobre o salto da preferência por músicas em idioma ucraniano (de 33% antes da invasão para 57% em 2025) e o papel decisivo da música na transição linguística de 80% dos não-falantes nativos.',
+          url: 'https://ui.org.ua/en/'
+        },
+        {
+          id: 8,
+          category: 'Liberdade Artística & Patrimônio',
+          org: 'Freemuse',
+          title: 'State of Artistic Freedom (2025 / 2026)',
+          desc: 'Relatório anual de monitoramento de censura, banimento legal da música, prisão e perseguição de artistas e destruição de espaços culturais em regiões como Afeganistão, Irã, Gaza, Sudão, Mianmar e Ucrânia.',
+          url: 'https://freemuse.org/'
+        },
+        {
+          id: 9,
+          category: 'Liberdade Artística & Patrimônio',
+          org: 'UNESCO',
+          title: 'Patrimônio Cultural Imaterial em Emergências e Conflitos',
+          desc: 'Diretrizes e monitoramento sobre o papel da música e das tradições orais na preservação de identidade em deslocamentos forçados e os impactos físicos sobre espaços culturais e acervos.',
+          url: 'https://ich.unesco.org/en/emergencies'
+        },
+        {
+          id: 10,
+          category: 'Estudos de Caso',
+          org: 'Musicians Without Borders',
+          title: 'Relatórios de Impacto e Mitrovica Rock School',
+          desc: 'Documentação de programas musicais de coesão social e reconciliação pós-conflito em campo na Bósnia, Ruanda, Palestina e Kosovo, incluindo a Mitrovica Rock School.',
+          url: 'https://www.musicianswithoutborders.org/'
+        },
+        {
+          id: 11,
+          category: 'Direitos Autorais',
+          org: 'WIPO / OMPI',
+          title: 'Gestão Coletiva de Direitos Autorais e Padrões de Identificação',
+          desc: 'Guias oficiais da Organização Mundial da Propriedade Intelectual sobre gestão coletiva, acordos de reciprocidade internacional e códigos de identificação musical (ISWC, ISRC e IPI).',
+          url: 'https://www.wipo.int/copyright/en/management/'
+        },
+        {
+          id: 12,
+          category: 'Direitos Autorais',
+          org: 'ECAD',
+          title: 'Gestão Coletiva de Direitos Autorais no Brasil',
+          desc: 'Informações institucionais sobre arrecadação e distribuição de direitos autorais de execução pública no Brasil, cadastro de repertório e conexão internacional com sociedades parceiras.',
+          url: 'https://www4.ecad.org.br/'
+        }
+      ];
+
+      let activeCategory = 'Todas';
+      let previousFocusEl = null;
+
+      window.openSourcesModal = function (category, query) {
+        const modal = document.getElementById('sources-modal');
+        const searchEl = document.getElementById('sources-search');
+        if (!modal) return;
+
+        previousFocusEl = document.activeElement;
+        activeCategory = category || 'Todas';
+        if (searchEl) {
+          searchEl.value = query || '';
+        }
+
+        syncCategoryButtons();
+        window.renderSourcesModalList();
+
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+
+        const modalBody = modal.querySelector('.modal-body');
+        if (modalBody) modalBody.scrollTop = 0;
+
+        const closeBtn = document.getElementById('modal-close-x');
+        if (closeBtn) closeBtn.focus();
+      };
+
+      window.closeSourcesModal = function () {
+        const modal = document.getElementById('sources-modal');
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (previousFocusEl && typeof previousFocusEl.focus === 'function') {
+          previousFocusEl.focus();
+        }
+      };
+
+      window.setSourceCategory = function (cat) {
+        activeCategory = cat;
+        syncCategoryButtons();
+        window.renderSourcesModalList();
+      };
+
+      function syncCategoryButtons() {
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-cat') === activeCategory);
+        });
+      }
+
+      window.renderSourcesModalList = function () {
+        const listEl = document.getElementById('sources-list');
+        const searchEl = document.getElementById('sources-search');
+        if (!listEl) return;
+
+        const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+        const matches = primarySources.filter((src) => {
+          const catOk = activeCategory === 'Todas' || src.category === activeCategory;
+          const text = `${src.org} ${src.title} ${src.desc} ${src.category}`.toLowerCase();
+          const queryOk = !q || text.includes(q);
+          return catOk && queryOk;
+        });
+
+        if (matches.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              Nenhuma fonte encontrada para a busca digitada.
+              <div style="margin-top: 10px;">
+                <button type="button" class="btn-outline" onclick="openSourcesModal('Todas', '')">
+                  Mostrar todas as 12 fontes
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = matches
+          .map(
+            (src) => `
+            <article class="source-entry">
+              <div class="source-entry-top">
+                <span class="source-entry-org">${String(src.id).padStart(2, '0')} · ${src.org}</span>
+                <span class="tag-pill tone-navy">${src.category}</span>
+              </div>
+              <h3>${src.title}</h3>
+              <p>${src.desc}</p>
+              <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="source-entry-url">
+                ${src.url} ↗
+              </a>
+            </article>
+          `
+          )
+          .join('');
+      };
+
+      // =======================================================================
+      // 8. INTERAÇÕES DOS GRÁFICOS SVG, PROGRESSO DE LEITURA E EVENTOS GLOBAIS
+      // =======================================================================
+      function bindChartReadouts() {
+        const ifpiEl = document.getElementById('ifpi-readout');
+        const cisacEl = document.getElementById('cisac-readout');
+
+        document.querySelectorAll('.svg-bar-group').forEach((bar) => {
+          const chart = bar.getAttribute('data-chart');
+          const info = bar.getAttribute('data-info');
+
+          const reveal = () => {
+            if (chart === 'ifpi' && ifpiEl) {
+              ifpiEl.textContent = info;
+              ifpiEl.classList.add('is-highlighted');
+            }
+            if (chart === 'cisac' && cisacEl) {
+              cisacEl.textContent = info;
+              cisacEl.classList.add('is-highlighted');
+            }
+          };
+
+          bar.addEventListener('mouseenter', reveal);
+          bar.addEventListener('click', reveal);
+        });
+      }
+
+      function bindGlobalEvents() {
+        // Barra de progresso de leitura no topo
+        const bar = document.getElementById('reading-progress');
+        window.addEventListener(
+          'scroll',
+          () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+            if (bar) bar.style.width = `${pct}%`;
+          },
+          { passive: true }
+        );
+
+        // Destaque da seção ativa no cabeçalho desktop
+        const sections = document.querySelectorAll('main section[id^="ato-"]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        if ('IntersectionObserver' in window && sections.length > 0) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const id = entry.target.getAttribute('id');
+                  navLinks.forEach((link) => {
+                    link.classList.toggle('is-active', link.getAttribute('data-nav-target') === id);
+                  });
+                }
+              });
+            },
+            { rootMargin: '-22% 0px -62% 0px' }
+          );
+          sections.forEach((sec) => observer.observe(sec));
+        }
+
+        // Reposicionamento automático dos painéis RowAwareGrid ao redimensionar
+        let resizeTimeout = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(() => {
+            activeGrids.forEach((grid) => grid.recalculateOnResize());
+          }, 120);
+        });
+
+        // Menu mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        if (mobileBtn && mobileDrawer) {
+          mobileBtn.addEventListener('click', () => {
+            const opening = !mobileDrawer.classList.contains('is-open');
+            mobileDrawer.classList.toggle('is-open', opening);
+            mobileBtn.setAttribute('aria-expanded', String(opening));
+          });
+
+          document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileDrawer.classList.remove('is-open');
+              mobileBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Controle deslizante do Simulador Spotify
+        const slider = document.getElementById('stream-slider');
+        if (slider) {
+          slider.addEventListener('input', (e) => {
+            updateStreamSimulator(e.target.value);
+          });
+        }
+
+        // Fechar modal ao clicar fora ou pressionar ESC
+        const modal = document.getElementById('sources-modal');
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) window.closeSourcesModal();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const modalEl = document.getElementById('sources-modal');
+            if (modalEl && modalEl.classList.contains('is-open')) {
+              window.closeSourcesModal();
+            }
+          }
+        });
+      }
+
+      // =======================================================================
+      // 9. INICIALIZAÇÃO
+      // =======================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        new RowAwareGrid('grid-ato-1', ato1Data);
+        new RowAwareGrid('grid-ato-2', ato2Data);
+        new RowAwareGrid('grid-ato-5', ato5Data);
+
+        window.setScenario('war');
+        updateStreamSimulator(650);
+        window.setMetadataScenario('clean');
+
+        syncCategoryButtons();
+        window.renderSourcesModalList();
+        bindChartReadouts();
+        bindGlobalEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
